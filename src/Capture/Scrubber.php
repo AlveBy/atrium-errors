@@ -16,8 +16,8 @@ namespace Atrium\Errors\Capture;
  * authorization, card, email or phone is replaced whatever it holds. Text:
  * emails, phone numbers, card numbers (checked with Luhn, so an order number
  * stays), bearer and JSON web tokens, Laravel's encrypted strings, the
- * password of a URL and `password=…`-like pairs are cut out of messages,
- * code lines, addresses and log lines.
+ * password of a URL, its `?key=…` and `password=…`-like pairs are cut out of
+ * messages, code lines, addresses and log lines.
  *
  * It errs on the side of removing too much: a lost digit in an error message
  * costs less than a customer's phone in a database nobody meant to keep it in.
@@ -129,6 +129,8 @@ final class Scrubber
             '/\b(Bearer|Basic|Token)\s+[A-Za-z0-9\-._~+\/]{8,}=*/i' => '$1 '.self::FILTERED,
             // user:password@ in a URL or DSN.
             '#([a-z][a-z0-9+.-]*://)[^\s/@:]+(:[^\s/@]*)?@#i' => '$1'.self::FILTERED.'@',
+            // ?key=… of an address: how the script of Google Maps takes its key.
+            '/([?&]key=)[^\s&#"\'<>),;]+/i' => '$1'.self::FILTERED,
             // password=…, &token=…, api_key: … in query strings, DSNs and messages;
             // a bound placeholder (`email = ?`, `:email`) is not a value.
             '/((?:^|[?&;,\s"\'$(\[{])[a-z0-9_.-]*(?:pass(?:word|wd)?|pwd|secret|token|api[_-]?key|access[_-]?key|auth|signature|sig|session|cookie|csrf|card|cvv|cvc|email|phone)[a-z0-9_.-]*["\']?\s*(?:=>|=|:)\s*)(?:"[^"\n]*"|\'[^\'\n]*\'|(?![?:]\w*(?:[\s)&,;]|$))[^\s&"\',;)]+)/i' => '$1'.self::FILTERED,
