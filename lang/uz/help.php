@@ -15,6 +15,10 @@ declare(strict_types=1);
 return [
     'guide' => 'https://atrium.alve-soft.com/docs/errors',
 
+    'groups' => [
+        'site-health' => 'Sayt kerakli darajada ishlayaptimi va ishlamasa, nimani tuzatish kerak.',
+    ],
+
     'pages' => [
         'errors' => [
             'summary' => 'Sayt xatolari: PHP, navbat vazifalari, jadval boʻyicha vazifalar va tashrif buyuruvchilar brauzerlari — har bir nosozlikka bitta qator.',

@@ -15,6 +15,10 @@ declare(strict_types=1);
 return [
     'guide' => 'https://atrium.alve-soft.com/docs/errors',
 
+    'groups' => [
+        'site-health' => 'Сайт дұрыс жұмыс істей ме және істемесе, нені түзету керек.',
+    ],
+
     'pages' => [
         'errors' => [
             'summary' => 'Сайт қателері: PHP, кезек тапсырмалары, кесте бойынша тапсырмалар және келушілер браузерлері — әр ақауға бір жол.',

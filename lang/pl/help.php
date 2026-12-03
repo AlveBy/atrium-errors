@@ -15,6 +15,10 @@ declare(strict_types=1);
 return [
     'guide' => 'https://atrium.alve-soft.com/docs/errors',
 
+    'groups' => [
+        'site-health' => 'Czy witryna działa jak należy i co naprawić, gdy nie działa.',
+    ],
+
     'pages' => [
         'errors' => [
             'summary' => 'Błędy witryny: PHP, zadania kolejki, zadania harmonogramu i przeglądarki odwiedzających, jeden wiersz na błąd.',

@@ -15,6 +15,10 @@ declare(strict_types=1);
 return [
     'guide' => 'https://atrium.alve-soft.com/docs/errors',
 
+    'groups' => [
+        'site-health' => '网站是否正常运行，出问题时该修什么。',
+    ],
+
     'pages' => [
         'errors' => [
             'summary' => '网站的错误：PHP、队列任务、计划任务和访客浏览器中的错误，每个问题一行。',
